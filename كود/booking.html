@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>احجز الآن - فندق كلاب سعيد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script src="accessibility.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>احجز الآن  </h1>
+    <p>احجز إقامة مميزة لكلبك بسهولة</p>
+  </header>
+
+<nav aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="packages.html">الباقات</a>
+    <a href="booking.html" aria-current="page">احجز الآن</a>
+    <a href="gallery.html">معرض الصور</a>
+    <a href="testimonials.html">آراء العملاء</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+
+  <main id="main-content">
+  <section class="booking-section">
+    <h2>احجز إقامتك الآن  </h2>
+    <p style="text-align: center; margin-bottom: 40px; color: var(--text-secondary);">املأ البيانات التالية وسيتواصل معك فريقنا قريباً</p>
+    
+    <form id="bookingForm">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <input type="text" placeholder="  اسمك الكامل" required>
+        <input type="text" placeholder="  اسم الكلب" required>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <input type="tel" placeholder="  رقم الهاتف" required>
+        <input type="email" placeholder="  البريد الإلكتروني" required>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #666;">  تاريخ الوصول</label>
+          <input type="date" required style="width: 100%;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 8px; color: #666;">  تاريخ المغادرة</label>
+          <input type="date" required style="width: 100%;">
+        </div>
+      
+      <select id="packageSelect" required>
+        <option value="">  اختر الباقة</option>
+        <option value="basic">الباقة الأساسية - 50 دينار</option>
+        <option value="standard">الباقة القياسية - 80 دينار</option>
+        <option value="gold">الباقة الذهبية - 120 دينار</option>
+        <option value="vip">باقة VIP - 200 دينار</option>
+        <option value="weekly-basic">أسبوع أساسي - 300 دينار</option>
+        <option value="weekly-gold">أسبوع ذهبي - 700 دينار</option>
+        <option value="weekly-vip">أسبوع VIP - 1200 دينار</option>
+      </select>
+      
+      <select required>
+        <option value="">  نوع الكلب</option>
+        <option value="small">صغير (أقل من 10 كجم)</option>
+        <option value="medium">متوسط (10-25 كجم)</option>
+        <option value="large">كبير (أكثر من 25 كجم)</option>
+      </select>
+      
+      <textarea placeholder="  ملاحظات إضافية..." rows="4"></textarea>
+      
+      <button type="submit">✅ تأكيد الحجز</button>
+    </form>
+  </section>
+
+<section>
+    <h2>معلومات الحجز  </h2>
+    <div class="services">
+      <div class="service-card">
+        <h3>  أوقات الوصول</h3>
+        <p>من الساعة 8 صباحاً حتى 8 مساءً</p>
+      </div>
+      <div class="service-card">
+        <h3>❌ إلغاء الحجز</h3>
+        <p>إلغاء مجاني قبل 48 ساعة</p>
+      </div>
+      <div class="service-card">
+        <h3>  استفسارات</h3>
+        <p>تواصل معنا لأي سؤال</p>
+      </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2026 فندق كلاب سعيد 🐾</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const packageParam = urlParams.get('package');
+    if (packageParam) {
+      const select = document.getElementById('packageSelect');
+      if (select) {
+        select.value = packageParam;
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('🎉 تم إرسال طلب الحجز بنجاح!\n\nشكراً لاختياركم فندق كلاب سعيد.\nسيتواصل معكم فريقنا خلال 24 ساعة.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الباقات والحزم - فندق كلاب سعيد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="accessibility.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>الباقات والحزم</h1>
+    <p>اختر الباقة المناسبة لكلبك</p>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="packages.html">الباقات</a>
+    <a href="booking.html">احجز الآن</a>
+    <a href="gallery.html">معرض الصور</a>
+    <a href="testimonials.html">آراء العملاء</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+
+  <section>
+    <h2>باقاتنا المميزة</h2>
+    <div class="services">
+      <div class="service-card" onclick="window.location.href='booking.html?package=basic'">
+        <img src="https://cdn.pixabay.com/photo/1548199973-03cce0bbc87b_640.jpg" alt="الباقة الأساسية">
+        <h3>الباقة الأساسية</h3>
+        <p class="price">50 دينار</p>
+        <ul>
+          <li>إقامة لليلة واحدة</li>
+          <li>وجبتين يومياً</li>
+          <li>متابعة صحية</li>
+          <li>صور يومية</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+
+      <div class="service-card" onclick="window.location.href='booking.html?package=standard'">
+        <img src="https://cdn.pixabay.com/photo/1530281700549-e82e7bf110d6_640.jpg" alt="الباقة القياسية">
+        <h3>الباقة القياسية</h3>
+        <p class="price">80 دينار</p>
+        <ul>
+          <li>إقامة لليلة واحدة</li>
+          <li>3 وجبات يومياً</li>
+          <li>تمشية مرتين يومياً</li>
+          <li>صور وفيديوهات يومية</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+
+      <div class="service-card" onclick="window.location.href='booking.html?package=gold'">
+        <img src="https://cdn.pixabay.com/photo/1583511655857-d19b40a25cfa_640.jpg" alt="الباقة الذهبية">
+        <h3>الباقة الذهبية</h3>
+        <p class="price">120 دينار</p>
+        <ul>
+          <li>إقامة لليلة واحدة</li>
+          <li>3 وجبات يومياً</li>
+          <li>تمشية 3 مرات يومياً</li>
+          <li>حمام وتجميل</li>
+          <li>جلسة تدريب مجانية</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+
+      <div class="service-card" onclick="window.location.href='booking.html?package=vip'">
+        <img src="https://cdn.pixabay.com/photo/1558788353-f76d92427f16_640.jpg" alt="باقة VIP">
+        <h3>باقة VIP</h3>
+        <p class="price">200 دينار</p>
+        <ul>
+          <li>إقامة لليلة واحدة</li>
+          <li>وجبات حسب الطلب</li>
+          <li>تمشية غير محدودة</li>
+          <li>رعاية طبية متخصصة</li>
+          <li>متابعة 24 ساعة</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--bg-secondary); border-radius: 30px; margin: 40px auto;">
+    <h2>الباقات الأسبوعية</h2>
+    <div class="services">
+      <div class="service-card" onclick="window.location.href='booking.html?package=weekly-basic'">
+        <img src="https://cdn.pixabay.com/photo/1601758228041-f3b2795255f1_640.jpg" alt="أسبوع أساسي">
+        <h3>أسبوع أساسي</h3>
+        <p class="price">300 دينار</p>
+        <ul>
+          <li>7 ليالي</li>
+          <li>خصم 15%</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+
+      <div class="service-card" onclick="window.location.href='booking.html?package=weekly-gold'">
+        <img src="https://cdn.pixabay.com/photo/1535930891776-0c2dfb7fda1a_640.jpg" alt="أسبوع ذهبي">
+        <h3>أسبوع ذهبي</h3>
+        <p class="price">700 دينار</p>
+        <ul>
+          <li>7 ليالي</li>
+          <li>خصم 20%</li>
+          <li>هدية مجانية</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+
+      <div class="service-card" onclick="window.location.href='booking.html?package=weekly-vip'">
+        <img src="https://cdn.pixabay.com/photo/1587300003388-59208cc962cb_640.jpg" alt="أسبوع VIP">
+        <h3>أسبوع VIP</h3>
+        <p class="price">1200 دينار</p>
+        <ul>
+          <li>7 ليالي</li>
+          <li>خصم 25%</li>
+          <li>هدايا متعددة</li>
+        </ul>
+        <button class="btn">احجز الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2026 فندق كلاب سعيد</p>
+  </footer>
+</body>
+</html>

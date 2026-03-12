@@ -1,0 +1,641 @@
+/* ========================================
+   فندق كلاب سعيد - ملف الأنماط المحسن
+   مع الوضع الداكن وإمكانيات الوصول
+======================================== */
+
+/* متغيرات CSS */
+:root {
+  /* الألوان الفاتحة - ازرق وأبيض */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f0f8ff;
+  --bg-nav: #e6f2ff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #2196F3;
+  --accent-hover: #1976D2;
+  --border-color: #cccccc;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --form-bg: #e3f2fd;
+  --checkmark-color: #4CAF50;
+  
+  /* حجم الخط الافتراضي */
+  --font-size-base: 16px;
+  
+  /* متغيرات الوضع الداكن */
+  --is-dark: 0;
+}
+
+/* الوضع الداكن */
+[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-nav: #0f3460;
+  --text-primary: #e8e8e8;
+  --text-secondary: #b0b0b0;
+  --accent-color: #2196F3;
+  --accent-hover: #64B5F6;
+  --border-color: #404040;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --form-bg: #1a1a2e;
+  --checkmark-color: #4CAF50;
+  --is-dark: 1;
+}
+
+/* إعدادات عامة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+  line-height: 1.6;
+}
+
+/* Skip Link للت跳转键盘 */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent-color);
+  color: white;
+  padding: 8px 16px;
+  z-index: 10000;
+  text-decoration: none;
+  border-radius: 0 0 10px 0;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* تحسين التركيز */
+*:focus {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* العنوان */
+header {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 2.8em;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+}
+
+/* شريط التنقل */
+nav {
+  background-color: var(--bg-nav);
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: bold;
+  transition: 0.3s;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+  background-color: var(--bg-secondary);
+}
+
+nav a[aria-current="page"] {
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+/* الأقسام */
+section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 40px;
+  color: var(--accent-color);
+}
+
+/* بطاقات الخدمات */
+.services, .services-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.service-card {
+  background-color: var(--bg-secondary);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px var(--card-shadow);
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  transition: transform 0.3s, background-color 0.3s;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+}
+
+.service-card img {
+  width: 100%;
+  border-radius: 15px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.service-card h3 {
+  margin: 15px 0 10px;
+  color: var(--accent-color);
+}
+
+.service-card p {
+  color: var(--text-secondary);
+}
+
+.service-card .price {
+  font-size: 2em;
+  color: var(--accent-color);
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.service-card ul {
+  list-style: none;
+  text-align: right;
+  padding: 0 20px;
+}
+
+.service-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.service-card li::before {
+  content: "✓ ";
+  color: var(--checkmark-color);
+  font-weight: bold;
+}
+
+.service-card .stars {
+  color: #ffd700;
+  font-size: 1.2em;
+}
+
+/* الأزرار */
+.btn {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 15px 30px;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  display: inline-block;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* النماذج */
+form input, form select, form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+form label {
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 8px;
+}
+
+form button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 20px;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.hero-text h2 {
+  font-size: 3em;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.hero-text .btn {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 15px 25px;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+/* معرض الصور */
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.gallery img {
+  border-radius: 15px;
+  width: 300px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* قسم الحجز والتواصل */
+.booking-section form, .contact-section form {
+  background-color: var(--form-bg);
+  padding: 30px;
+  border-radius: 15px;
+}
+
+/* الفوتر */
+footer {
+  background-color: var(--accent-color);
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+/* ========================================
+   شريط أدوات إمكانيات الوصول
+======================================== */
+.accessibility-toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border-top: 2px solid var(--accent-color);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  z-index: 9999;
+  box-shadow: 0 -4px 10px var(--card-shadow);
+  flex-wrap: wrap;
+}
+
+.accessibility-toolbar button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.3s;
+}
+
+.accessibility-toolbar button:hover {
+  background: var(--accent-hover);
+}
+
+.accessibility-toolbar .font-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accessibility-toolbar .font-controls span {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+/* حجم الخط الصغير */
+html[data-font-size="small"] {
+  font-size: 14px;
+}
+
+/* حجم الخط المتوسط */
+html[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+/* حجم الخط الكبير */
+html[data-font-size="large"] {
+  font-size: 20px;
+}
+
+/* حجم الخط كبير جداً */
+html[data-font-size="x-large"] {
+  font-size: 24px;
+}
+
+/* ========================================
+   قسم المتطوعين
+======================================== */
+.volunteer-section {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  color: white;
+  border-radius: 30px;
+  margin: 40px auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.volunteer-section h2 {
+  color: white;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.volunteer-section p {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.volunteer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.volunteer-card {
+  background: white;
+  color: var(--text-primary);
+  border-radius: 20px;
+  padding: 20px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.volunteer-card img {
+  width: 100%;
+  border-radius: 15px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.volunteer-card .icon {
+  font-size: 4em;
+  margin-bottom: 15px;
+}
+
+.volunteer-card h3 {
+  color: var(--accent-color);
+  margin-bottom: 10px;
+}
+
+.volunteer-card p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.volunteer-card .btn {
+  margin-top: auto;
+  padding: 12px 25px;
+}
+
+/* ========================================
+   استجابة للجوال
+======================================== */
+@media (max-width: 768px) {
+  .services, .services-page {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .gallery img {
+    width: 80%;
+  }
+  
+  .hero-text h2 {
+    font-size: 2em;
+  }
+  
+  .hero-text p {
+    font-size: 1em;
+  }
+  
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  nav a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .accessibility-toolbar {
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .accessibility-toolbar button {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .volunteer-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .volunteer-card {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  header h1 {
+    font-size: 2em;
+  }
+  
+  section {
+    padding: 40px 15px;
+  }
+  
+  h2 {
+    font-size: 1.8em;
+  }
+}
+
+/* تحسينات إضافية للإمكانية */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* دعم الطباعة */
+@media print {
+  .accessibility-toolbar {
+    display: none;
+  }
+  
+  nav {
+    position: static;
+  }
+  
+  .hero-text {
+    position: static;
+    transform: none;
+    background: none;
+    color: black;
+  }
+}
+
+/* ========================================
+   زر القائمة للجوال
+======================================== */
+.mobile-menu-btn {
+  display: none;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-nav);
+    padding: 20px;
+    z-index: 1001;
+  }
+  
+  nav.active {
+    display: flex;
+  }
+  
+  nav a {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+

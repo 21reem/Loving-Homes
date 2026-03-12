@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا - فندق كلاب سعيد</title>
+  <link href="https://c:\Users\user\Downloads\123.jpg" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="accessibility.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>تواصل معنا</h1>
+    <p>نحن هنا لمساعدتك في أي وقت</p>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="packages.html">الباقات</a>
+    <a href="booking.html">احجز الآن</a>
+    <a href="gallery.html">معرض الصور</a>
+    <a href="testimonials.html">آراء العملاء</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+
+  <section>
+    <h2>معلومات التواصل</h2>
+    <div class="services">
+      <div class="service-card">
+        
+        <h3>الهاتف</h3>
+        <p>0123456789</p>
+      </div>
+      <div class="service-card">
+         
+        <h3>البريد الإلكتروني</h3>
+        <p>info@doghotel.com</p>
+      </div>
+      <div class="service-card">
+        
+        <h3>العنوان</h3>
+        <p>شارع الحيوانات السعيدة</p>
+      </div>
+      <div class="service-card">
+        <h3>أوقات العمل</h3>
+        <p>السبت - الخميس: 8ص - 8م</p>
+      </div>
+  </section>
+
+  <section class="contact-section">
+    <h2>أرسل لنا رسالة</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="اسمك" required>
+      <input type="email" placeholder="بريدك الإلكتروني" required>
+      <input type="tel" placeholder="رقم الهاتف">
+      <textarea placeholder="رسالتك..." required rows="5"></textarea>
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2026 فندق كلاب سعيد</p>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('تم إرسال رسالتك بنجاح!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
